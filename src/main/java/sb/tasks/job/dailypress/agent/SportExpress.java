@@ -161,12 +161,14 @@ public final class SportExpress implements DailyPressAgent {
             if (MediaType.APPLICATION_PDF_VALUE.equalsIgnoreCase(resp.getResponseData().getMimeType())) {
                 LOG.info("{}", resp.getResponseData().getUrl());
                 Map<String, String> headers = mapHeaders(resp);
-                long contentLength = Long.parseLong(headers.get(HttpHeaders.CONTENT_LENGTH.toLowerCase()));
+                Long bodySize = headers.containsKey(HttpHeaders.CONTENT_LENGTH.toLowerCase())
+                        ? Long.valueOf(headers.get(HttpHeaders.CONTENT_LENGTH.toLowerCase()))
+                        : resp.getResponseData().getBodySize();
                 String fn = new ContentName(headers.get(HttpHeaders.CONTENT_DISPOSITION.toLowerCase())).get();
                 if (fn != null && !fn.isEmpty()) {
                     File file = new File(Property.TMP_DIR, fn);
-                    wait.until(wb ->
-                            file.exists() && file.length() == contentLength
+                    wait.until(_ -> file.exists()
+                            && (bodySize != null && bodySize > 0 && file.length() >= bodySize)
                     );
                     boolean renamed = file.renameTo(out);
                     LOG.debug("Download complete {} .. {}", renamed ? "success" : "fail", out.getAbsolutePath());
