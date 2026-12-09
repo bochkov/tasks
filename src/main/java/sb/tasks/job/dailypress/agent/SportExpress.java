@@ -80,12 +80,6 @@ public final class SportExpress implements DailyPressAgent {
         this.ctx = null;
     }
 
-    /// "mail_to": [
-    ///         "bochkovsa@gmail.com",
-    ///         "bochkovaa@gmail.com",
-    ///         "boalbochkov@yandex.ru"
-    ///     ],
-
     // Газета Спорт-Экспресс № 103 (9431) от 6 июня 2025 года, # 9431
     @Override
     public Collection<TaskResult> perform(Task task) throws IOException {
