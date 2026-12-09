@@ -80,6 +80,12 @@ public final class SportExpress implements DailyPressAgent {
         this.ctx = null;
     }
 
+    /// "mail_to": [
+    ///         "bochkovsa@gmail.com",
+    ///         "bochkovaa@gmail.com",
+    ///         "boalbochkov@yandex.ru"
+    ///     ],
+
     // Газета Спорт-Экспресс № 103 (9431) от 6 июня 2025 года, # 9431
     @Override
     public Collection<TaskResult> perform(Task task) throws IOException {
@@ -87,10 +93,10 @@ public final class SportExpress implements DailyPressAgent {
         LOG.debug("Start navigate");
         long start = System.currentTimeMillis();
         ctx.driver.get("https://www.sport-express.ru/newspaper/");
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("se19-title")));
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("se-paper-page")));
         LOG.info("Navigate loads in {} ms", (System.currentTimeMillis() - start));
 
-        String dt = ctx.driver.findElement(By.className("se19-title")).getText();
+        String dt = ctx.driver.findElement(By.className("se-paper-page-title")).getText();
         Matcher matcher = DATE_PATTERN.matcher(dt);
         if (!matcher.find()) {
             throw new IOException("Date not parsed: " + dt);
@@ -125,7 +131,7 @@ public final class SportExpress implements DailyPressAgent {
 
         LOG.debug("Navigate to newspaper page");
         ctx.driver.navigate().to("https://www.sport-express.ru/newspaper");
-        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("se19-rubricator")));
+        wait.until(ExpectedConditions.presenceOfElementLocated(By.className("se-paper-page-rubricator")));
         LOG.debug("Navigate done");
     }
 
